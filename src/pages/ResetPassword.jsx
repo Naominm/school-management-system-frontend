@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
 import { Box, Paper, Typography, TextField, Button, Alert, Link } from '@mui/material';
 import api from '../api';
+import PasswordField from '../components/PasswordField';
 
 export default function ResetPassword() {
   const { token } = useParams();
@@ -27,8 +28,8 @@ export default function ResetPassword() {
         <Typography variant="h6" gutterBottom>Set a new password</Typography>
         {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
         <form onSubmit={submit}>
-          <TextField label="New password (min 8 characters)" type="password" fullWidth required margin="normal" value={pw} onChange={(e) => setPw(e.target.value)} />
-          <TextField label="Confirm password" type="password" fullWidth required margin="normal"
+          <PasswordField label="New password (min 8 characters)" fullWidth required margin="normal" value={pw} onChange={(e) => setPw(e.target.value)} />
+          <PasswordField label="Confirm password" fullWidth required margin="normal"
             error={!!mismatch} helperText={mismatch ? 'Passwords do not match' : ' '}
             value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           <Button type="submit" variant="contained" fullWidth size="large" disabled={!!mismatch || pw.length < 8}>Update password</Button>

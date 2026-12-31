@@ -15,6 +15,7 @@ import ImageField from '../components/ImageField';
 import LearnerPhoto from '../components/LearnerPhoto';
 import { studentPhotoUrl } from '../branding';
 import RESOURCES from '../resources';
+import PasswordField from '../components/PasswordField';
 
 export default function ResourcePage() {
   const { key } = useParams();
@@ -219,7 +220,8 @@ export default function ResourcePage() {
                 </TextField>
               );
             }
-            const type = f.type === 'date' ? 'date' : f.type === 'number' ? 'number' : f.type === 'password' ? 'password' : 'text';
+            if (f.type === 'password') return <PasswordField {...common} autoComplete="new-password" />;
+            const type = f.type === 'date' ? 'date' : f.type === 'number' ? 'number' : 'text';
             return <TextField {...common} type={type} InputLabelProps={f.type === 'date' ? { shrink: true } : undefined} />;
           })}
         </DialogContent>

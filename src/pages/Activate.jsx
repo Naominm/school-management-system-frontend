@@ -4,6 +4,7 @@ import { Box, Paper, Typography, TextField, Button, Alert, Link, Collapse, Divid
 import FamilyIcon from '@mui/icons-material/FamilyRestroom';
 import api from '../api';
 import { useAuth } from '../auth';
+import PasswordField from '../components/PasswordField';
 
 /**
  * A parent turns on the account their school made for them.
@@ -84,13 +85,13 @@ export default function Activate() {
             }}
             value={form.code} onChange={set('code')}
           />
-          <TextField
-            label="New password (min 8 characters)" type="password" fullWidth required margin="normal"
+          <PasswordField
+            label="New password (min 8 characters)" fullWidth required margin="normal"
             autoComplete="new-password"
             value={form.password} onChange={set('password')}
           />
-          <TextField
-            label="Confirm password" type="password" fullWidth required margin="normal"
+          <PasswordField
+            label="Confirm password" fullWidth required margin="normal"
             autoComplete="new-password"
             value={form.confirm_password} onChange={set('confirm_password')}
             error={mismatch} helperText={mismatch ? 'Passwords do not match' : ' '}

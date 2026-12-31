@@ -7,6 +7,7 @@ import { exportCsv } from '../exportCsv';
 import api from '../api';
 import { useAuth } from '../auth';
 import { SignatureDialog } from '../components/SignatureUpload';
+import PasswordField from '../components/PasswordField';
 
 const TYPES = ['subject_teacher', 'class_teacher', 'both', 'general'];
 
@@ -141,7 +142,7 @@ export default function Teachers() {
             <>
               <TextField label="Full name" fullWidth margin="dense" required onChange={(e) => setCreating((c) => ({ ...c, full_name: e.target.value }))} />
               <TextField label="Email" type="email" fullWidth margin="dense" required onChange={(e) => setCreating((c) => ({ ...c, email: e.target.value }))} />
-              <TextField label="Temporary password" type="password" fullWidth margin="dense" required onChange={(e) => setCreating((c) => ({ ...c, password: e.target.value }))} />
+              <PasswordField label="Temporary password" fullWidth margin="dense" required onChange={(e) => setCreating((c) => ({ ...c, password: e.target.value }))} />
               <TextField label="Employee number" fullWidth margin="dense" onChange={(e) => setCreating((c) => ({ ...c, employee_number: e.target.value }))} />
               <TextField select label="Teacher type" fullWidth margin="dense" value={creating.teacher_type} onChange={(e) => setCreating((c) => ({ ...c, teacher_type: e.target.value }))}>
                 {TYPES.map((t) => <MenuItem key={t} value={t}>{t.replaceAll('_', ' ')}</MenuItem>)}

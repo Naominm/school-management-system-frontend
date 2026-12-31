@@ -3,6 +3,7 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Box, Paper, Typography, TextField, Button, Alert, Link } from '@mui/material';
 import SchoolIcon from '@mui/icons-material/School';
 import { useAuth } from '../auth';
+import PasswordField from '../components/PasswordField';
 
 /**
  * Sign in with an email — or, for a parent, the phone number the school
@@ -91,8 +92,8 @@ export default function Login() {
             autoComplete="username" autoFocus autoCapitalize="none" spellCheck={false}
             value={email} onChange={(e) => setEmail(e.target.value)}
           />
-          <TextField
-            label="Password" type="password" fullWidth required margin="normal"
+          <PasswordField
+            label="Password" fullWidth required margin="normal"
             autoComplete="current-password"
             value={password} onChange={(e) => setPassword(e.target.value)}
           />

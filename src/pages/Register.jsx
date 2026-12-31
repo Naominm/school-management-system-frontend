@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Box, Paper, Typography, TextField, Button, Alert, MenuItem, Link } from '@mui/material';
 import SchoolIcon from '@mui/icons-material/School';
 import api from '../api';
+import PasswordField from '../components/PasswordField';
 
 /**
  * Learner self-registration.
@@ -93,9 +94,9 @@ export default function Register() {
                 value={form.admission_number} onChange={set('admission_number')}
               />
               <TextField label="Email" type="email" fullWidth required margin="normal" value={form.email} onChange={set('email')} />
-              <TextField label="Password (min 8 characters)" type="password" fullWidth required margin="normal" value={form.password} onChange={set('password')} />
-              <TextField
-                label="Confirm password" type="password" fullWidth required margin="normal"
+              <PasswordField label="Password (min 8 characters)" fullWidth required margin="normal" value={form.password} onChange={set('password')} />
+              <PasswordField
+                label="Confirm password" fullWidth required margin="normal"
                 value={form.confirm_password} onChange={set('confirm_password')}
                 error={!!form.confirm_password && form.confirm_password !== form.password}
                 helperText={form.confirm_password && form.confirm_password !== form.password ? 'Passwords do not match' : ' '}

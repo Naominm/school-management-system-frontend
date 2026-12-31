@@ -11,6 +11,7 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import api from '../api';
 import BrandingEditor from '../components/BrandingEditor';
 import { schoolLogoUrl } from '../branding';
+import PasswordField from '../components/PasswordField';
 
 const blank = { name: '', code: '', motto: '', crest_colour: '#C9A227' };
 const blankAdmin = { full_name: '', email: '', password: '', position: '' };
@@ -353,7 +354,7 @@ export default function PlatformConsole() {
                 onChange={(e) => setAdmin({ ...admin, full_name: e.target.value })} />
               <TextField size="small" label="Email" type="email" required value={admin.email}
                 onChange={(e) => setAdmin({ ...admin, email: e.target.value })} />
-              <TextField size="small" label="Password" type="password" required value={admin.password}
+              <PasswordField size="small" label="Password" required value={admin.password}
                 onChange={(e) => setAdmin({ ...admin, password: e.target.value })}
                 helperText="At least 8 characters" />
               <TextField size="small" label="Position" value={admin.position}

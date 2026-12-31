@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Box, Paper, Typography, TextField, Button, Alert } from '@mui/material';
 import api from '../api';
 import { useAuth } from '../auth';
+import PasswordField from '../components/PasswordField';
 
 export default function ChangePassword() {
   const { user, refreshUser } = useAuth();
@@ -45,11 +46,11 @@ export default function ChangePassword() {
         )}
         {msg && <Alert severity={msg.sev} sx={{ mb: 2 }} onClose={() => setMsg(null)}>{msg.text}</Alert>}
         <form onSubmit={submit}>
-          <TextField label="Current password" type="password" fullWidth margin="normal" required
+          <PasswordField label="Current password" fullWidth margin="normal" required
             value={form.current_password} onChange={(e) => setForm((f) => ({ ...f, current_password: e.target.value }))} />
-          <TextField label="New password (min 8 characters)" type="password" fullWidth margin="normal" required
+          <PasswordField label="New password (min 8 characters)" fullWidth margin="normal" required
             value={form.new_password} onChange={(e) => setForm((f) => ({ ...f, new_password: e.target.value }))} />
-          <TextField label="Confirm new password" type="password" fullWidth margin="normal" required
+          <PasswordField label="Confirm new password" fullWidth margin="normal" required
             error={!!mismatch} helperText={mismatch ? 'Passwords do not match' : ' '}
             value={form.confirm} onChange={(e) => setForm((f) => ({ ...f, confirm: e.target.value }))} />
           <Button type="submit" variant="contained" disabled={busy || !!mismatch || form.new_password.length < 8}>
