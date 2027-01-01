@@ -18,7 +18,7 @@ import FamilyIcon from '@mui/icons-material/FamilyRestroom';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import MailIcon from '@mui/icons-material/Mail';
 import CampaignIcon from '@mui/icons-material/Campaign';
-import KeyIcon from '@mui/icons-material/Key';
+import SettingsIcon from '@mui/icons-material/Settings';
 import TableRowsIcon from '@mui/icons-material/TableRows';
 import ApartmentIcon from '@mui/icons-material/Apartment';
 import PaletteIcon from '@mui/icons-material/Palette';
@@ -70,7 +70,7 @@ export default function AppLayout() {
     { to: '/messages', label: 'Messages', icon: <MailIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff', 'parent', 'learner'] },
     { to: '/notices', label: 'Notices', icon: <CampaignIcon fontSize="small" />, roles: ['admin'] },
     { to: '/branding', label: 'School branding', icon: <PaletteIcon fontSize="small" />, roles: ['admin'] },
-    { to: '/change-password', label: 'Change password', icon: <KeyIcon fontSize="small" />, roles: ['super_admin', 'admin', 'teacher', 'staff', 'parent', 'learner'] },
+    { to: '/settings', label: 'Settings', icon: <SettingsIcon fontSize="small" />, roles: ['super_admin', 'admin', 'teacher', 'staff', 'parent', 'learner'] },
   ];
 
   const { enabled, loaded } = useFeatures();

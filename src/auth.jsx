@@ -73,8 +73,8 @@ export function RequireAuth({ children }) {
   /* An account created by an administrator carries a temporary password.
    * Holding it on the change form is the point of the flag — otherwise a
    * learner keeps the password their teacher typed for them. */
-  if (user.must_change_password && pathname !== '/change-password') {
-    return <Navigate to="/change-password" replace />;
+  if (user.must_change_password && pathname !== '/settings') {
+    return <Navigate to="/settings" replace />;
   }
   /* A parent with more than one learner picks one before anything else —
    * every page shows a single learner's records. */

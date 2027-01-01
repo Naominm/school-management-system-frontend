@@ -6,7 +6,7 @@ import Register from './pages/Register';
 import VerifyEmail from './pages/VerifyEmail';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
-import ChangePassword from './pages/ChangePassword';
+import Settings from './pages/Settings';
 import Teachers from './pages/Teachers';
 import Parents from './pages/Parents';
 import Progress from './pages/Progress';
@@ -60,7 +60,9 @@ export default function App() {
             <Route path="/progress" element={<Progress />} />
             <Route path="/messages" element={<Messages />} />
             <Route path="/notices" element={<Notify />} />
-            <Route path="/change-password" element={<ChangePassword />} />
+            <Route path="/settings" element={<Settings />} />
+            {/* The page's old address, which the server still sends new accounts to. */}
+            <Route path="/change-password" element={<Navigate to="/settings" replace />} />
             <Route path="/r/:key" element={<ResourcePage />} />
             {/* Unknown addresses go home — the same place a switched-off feature
                 sends you, so the two cannot be told apart. */}

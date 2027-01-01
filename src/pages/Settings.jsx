@@ -5,7 +5,7 @@ import api from '../api';
 import { useAuth } from '../auth';
 import PasswordField from '../components/PasswordField';
 
-export default function ChangePassword() {
+export default function Settings() {
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ current_password: '', new_password: '', confirm: '' });
@@ -37,8 +37,9 @@ export default function ChangePassword() {
 
   return (
     <Box>
-      <Typography variant="h5" gutterBottom>Change password</Typography>
+      <Typography variant="h5" gutterBottom>Settings</Typography>
       <Paper sx={{ p: 3, maxWidth: 480 }}>
+        <Typography variant="subtitle1" fontWeight={600} gutterBottom>Change password</Typography>
         {owed && !msg && (
           <Alert severity="info" sx={{ mb: 2 }}>
             Your account was set up with a temporary password. Choose your own to continue.
