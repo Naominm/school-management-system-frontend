@@ -70,7 +70,7 @@ export default function AppLayout() {
     { to: '/messages', label: 'Messages', icon: <MailIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff', 'parent', 'learner'] },
     { to: '/notices', label: 'Notices', icon: <CampaignIcon fontSize="small" />, roles: ['admin'] },
     { to: '/branding', label: 'School branding', icon: <PaletteIcon fontSize="small" />, roles: ['admin'] },
-    { to: '/change-password', label: 'Change password', icon: <KeyIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff', 'parent', 'learner'] },
+    { to: '/change-password', label: 'Change password', icon: <KeyIcon fontSize="small" />, roles: ['super_admin', 'admin', 'teacher', 'staff', 'parent', 'learner'] },
   ];
 
   const { enabled, loaded } = useFeatures();
