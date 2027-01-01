@@ -2,51 +2,47 @@ import { useState } from 'react';
 import { Outlet, NavLink, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import {
   AppBar, Toolbar, LinearProgress, Typography, Drawer, List, ListItemButton, ListItemIcon,
-  ListItemText, Box, IconButton, Divider, Avatar, Tooltip, Button, useMediaQuery,
+  ListItemText, Box, IconButton, Divider, Avatar, Tooltip, Button, ButtonBase, useMediaQuery,
 } from '@mui/material';
 import SwapIcon from '@mui/icons-material/SwapHoriz';
 import MenuIcon from '@mui/icons-material/Menu';
 import LogoutIcon from '@mui/icons-material/Logout';
-import DashboardIcon from '@mui/icons-material/SpaceDashboard';
-import GradeIcon from '@mui/icons-material/Grading';
-import ChecklistIcon from '@mui/icons-material/Checklist';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import DescriptionIcon from '@mui/icons-material/Description';
-import PaidIcon from '@mui/icons-material/Paid';
-import GroupsIcon from '@mui/icons-material/Groups';
-import FamilyIcon from '@mui/icons-material/FamilyRestroom';
-import TimelineIcon from '@mui/icons-material/Timeline';
-import MailIcon from '@mui/icons-material/Mail';
-import CampaignIcon from '@mui/icons-material/Campaign';
-import SettingsIcon from '@mui/icons-material/Settings';
-import TableRowsIcon from '@mui/icons-material/TableRows';
-import ApartmentIcon from '@mui/icons-material/Apartment';
-import PaletteIcon from '@mui/icons-material/Palette';
+import SettingsIcon from '@mui/icons-material/SettingsOutlined';
 import { useAuth } from '../auth';
 import { useBranding } from '../branding';
-import RESOURCES from '../resources';
-import { useFeatures, featureForPath, PAGE_FEATURES, RESOURCE_FEATURES } from '../features';
+import { useFeatures, featureForPath } from '../features';
+import { navigationFor } from './navigation';
 
 const drawerWidth = 264;
 
-/* Sidebar tabs: file-divider shape (rounded top, square bottom), muted on the
- * petrol drawer, and lifting to white when active — the same cyan-on-white
- * the report cards use. Navigation items and role visibility are unchanged. */
-const tabSx = {
-  borderRadius: '10px 10px 4px 4px',
+/* Menu items: quiet on the petrol drawer, with the current page marked by a
+ * lighter panel and a gold bar. Taller on a phone, where they are tapped. */
+const itemSx = {
+  position: 'relative',
+  borderRadius: '8px',
   color: 'report.onPetrolMuted',
   mb: '2px',
-  minHeight: 44,
-  '& .MuiListItemIcon-root': { color: 'report.onPetrolMuted', minWidth: 34 },
+  py: 0.5,
+  px: 1.25,
+  minHeight: { xs: 44, md: 36 },
+  '& .MuiListItemIcon-root': { color: 'inherit', minWidth: 34 },
+  '& .MuiSvgIcon-root': { fontSize: 20 },
   '& .MuiListItemText-primary': { fontSize: 13.5, fontWeight: 500 },
-  '&:hover': { bgcolor: 'rgba(255,255,255,0.08)', color: 'report.onPetrol' },
+  '&:hover': { bgcolor: 'rgba(255,255,255,0.06)', color: 'report.onPetrol' },
   '&.active': {
-    bgcolor: 'background.default',
-    color: 'report.ink',
-    boxShadow: '0 4px 10px rgba(0,0,0,0.18)',
-    '& .MuiListItemIcon-root': { color: 'primary.main' },
+    bgcolor: 'rgba(255,255,255,0.13)',
+    color: '#fff',
     '& .MuiListItemText-primary': { fontWeight: 600 },
+    '&::before': {
+      content: '""', position: 'absolute', left: 0, top: 8, bottom: 8,
+      width: 3, borderRadius: '0 3px 3px 0', bgcolor: 'report.gold',
+    },
   },
+};
+
+const ROLE_NAMES = {
+  super_admin: 'Platform administrator', admin: 'Administrator', teacher: 'Teacher',
+  staff: 'Staff', parent: 'Parent', learner: 'Learner',
 };
 
 export default function AppLayout() {
@@ -56,26 +52,9 @@ export default function AppLayout() {
   const isDesktop = useMediaQuery((t) => t.breakpoints.up('md'));
   const [open, setOpen] = useState(false);
 
-  const specials = [
-    { to: '/platform', label: 'Platform console', icon: <ApartmentIcon fontSize="small" />, roles: ['super_admin'] },
-    { to: '/', label: 'Dashboard', icon: <DashboardIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff', 'parent', 'learner'] },
-    { to: '/markbook', label: 'Markbook', icon: <GradeIcon fontSize="small" />, roles: ['admin', 'teacher'] },
-    { to: '/attendance', label: 'Attendance', icon: <ChecklistIcon fontSize="small" />, roles: ['admin', 'teacher'] },
-    { to: '/merit-list', label: 'Merit list', icon: <EmojiEventsIcon fontSize="small" />, roles: ['admin', 'teacher'] },
-    { to: '/report-cards', label: 'Report cards', icon: <DescriptionIcon fontSize="small" />, roles: ['admin', 'teacher', 'parent', 'learner'] },
-    { to: '/fees', label: 'Fees', icon: <PaidIcon fontSize="small" />, roles: ['admin', 'staff'] },
-    { to: '/teachers', label: 'Teachers', icon: <GroupsIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff'] },
-    { to: '/parents', label: 'Parents', icon: <FamilyIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff'] },
-    { to: '/progress', label: user?.role === 'parent' ? 'Progress' : 'My progress', icon: <TimelineIcon fontSize="small" />, roles: ['parent', 'learner'] },
-    { to: '/messages', label: 'Messages', icon: <MailIcon fontSize="small" />, roles: ['admin', 'teacher', 'staff', 'parent', 'learner'] },
-    { to: '/notices', label: 'Notices', icon: <CampaignIcon fontSize="small" />, roles: ['admin'] },
-    { to: '/branding', label: 'School branding', icon: <PaletteIcon fontSize="small" />, roles: ['admin'] },
-    { to: '/settings', label: 'Settings', icon: <SettingsIcon fontSize="small" />, roles: ['super_admin', 'admin', 'teacher', 'staff', 'parent', 'learner'] },
-  ];
-
   const { enabled, loaded } = useFeatures();
   const { pathname } = useLocation();
-  const visible = (roles) => roles.includes(user?.role);
+  const groups = navigationFor(user?.role, enabled);
   /* The feature, if any, the current address belongs to. Switched off, the
    * address behaves exactly like one that does not exist — back to the home
    * page, no message — so nobody learns there was something there. */
@@ -124,42 +103,54 @@ export default function AppLayout() {
           )}
         </Box>
       )}
-      <List dense sx={{ flex: 1, overflowY: 'auto', px: 1 }}>
-        {specials.filter((s) => visible(s.roles) && enabled(PAGE_FEATURES[s.to])).map((s) => (
-          <ListItemButton
-            key={s.to} component={NavLink} to={s.to} end={s.to === '/'}
-            onClick={() => setOpen(false)}
-            sx={tabSx}
-          >
-            <ListItemIcon sx={{ minWidth: 34 }}>{s.icon}</ListItemIcon>
-            <ListItemText primary={s.label} />
-          </ListItemButton>
+      <Box component="nav" aria-label="Main menu"
+        sx={{ flex: 1, overflowY: 'auto', px: 1.5, py: 1.5,
+              scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.22) transparent' }}>
+        {groups.map((g) => (
+          <Box key={g.title || 'home'} sx={{ mb: 1.5 }}>
+            {g.title && (
+              <Typography component="h2" sx={{ px: 1.25, pt: 0.5, pb: 0.75, fontSize: 11, fontWeight: 600,
+                                               letterSpacing: '0.8px', textTransform: 'uppercase',
+                                               color: 'report.onPetrolFaint' }}>
+                {g.title}
+              </Typography>
+            )}
+            <List dense disablePadding>
+              {g.items.map(({ to, label, Icon }) => (
+                <ListItemButton key={to} component={NavLink} to={to} end={to === '/'}
+                  onClick={() => setOpen(false)} sx={itemSx}>
+                  <ListItemIcon><Icon /></ListItemIcon>
+                  <ListItemText primary={label} />
+                </ListItemButton>
+              ))}
+            </List>
+          </Box>
         ))}
-        <Divider sx={{ my: 1, borderColor: 'rgba(255,255,255,0.10)' }} />
-        {RESOURCES.filter((r) => visible(r.roles) && enabled(RESOURCE_FEATURES[r.key])).map((r) => (
-          <ListItemButton
-            key={r.key} component={NavLink} to={`/r/${r.key}`}
-            onClick={() => setOpen(false)}
-            sx={tabSx}
-          >
-            <ListItemIcon sx={{ minWidth: 34 }}><TableRowsIcon fontSize="small" /></ListItemIcon>
-            <ListItemText primary={r.label} />
-          </ListItemButton>
-        ))}
-      </List>
+      </Box>
       <Divider sx={{ borderColor: 'rgba(255,255,255,0.12)' }} />
-      <Box sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 1.5,
-                 bgcolor: 'rgba(0,0,0,0.18)' }}>
-        <Avatar sx={{ width: 32, height: 32, fontSize: 13,
-                      bgcolor: 'rgba(255,255,255,0.12)', color: 'report.onPetrol' }}>
-          {user?.full_name?.split(' ').map((p) => p[0]).slice(0, 2).join('')}
-        </Avatar>
-        <Box sx={{ minWidth: 0, flex: 1 }}>
-          <Typography variant="body2" noWrap fontWeight={600} sx={{ color: '#fff' }}>{user?.full_name}</Typography>
-          <Typography variant="caption" sx={{ textTransform: 'capitalize', color: 'report.onPetrolFaint' }}>{user?.role}</Typography>
-        </Box>
+      {/* The person's own name opens their settings. */}
+      <Box sx={{ p: 1, display: 'flex', alignItems: 'center', gap: 0.5, bgcolor: 'rgba(0,0,0,0.18)' }}>
+        <Tooltip title="Settings">
+          <ButtonBase component={NavLink} to="/settings" onClick={() => setOpen(false)}
+            aria-label={`Settings for ${user?.full_name || 'your account'}`}
+            sx={{ flex: 1, minWidth: 0, p: 1, gap: 1.25, borderRadius: '8px', justifyContent: 'flex-start', textAlign: 'left',
+                  '&:hover, &.active': { bgcolor: 'rgba(255,255,255,0.10)' },
+                  '&.Mui-focusVisible': { outline: '2px solid rgba(255,255,255,0.6)' } }}>
+            <Avatar sx={{ width: 34, height: 34, fontSize: 13,
+                          bgcolor: 'rgba(255,255,255,0.12)', color: 'report.onPetrol' }}>
+              {user?.full_name?.split(' ').map((p) => p[0]).slice(0, 2).join('')}
+            </Avatar>
+            <Box sx={{ minWidth: 0, flex: 1 }}>
+              <Typography variant="body2" noWrap fontWeight={600} sx={{ color: '#fff' }}>{user?.full_name}</Typography>
+              <Typography variant="caption" noWrap sx={{ display: 'block', color: 'report.onPetrolFaint' }}>
+                {ROLE_NAMES[user?.role] || user?.role}
+              </Typography>
+            </Box>
+            <SettingsIcon sx={{ fontSize: 18, color: 'report.onPetrolMuted' }} />
+          </ButtonBase>
+        </Tooltip>
         <Tooltip title="Sign out">
-          <IconButton size="small" sx={{ color: 'report.onPetrolMuted' }} onClick={() => { logout(); navigate('/login'); }}>
+          <IconButton aria-label="Sign out" sx={{ color: 'report.onPetrolMuted' }} onClick={() => { logout(); navigate('/login'); }}>
             <LogoutIcon fontSize="small" />
           </IconButton>
         </Tooltip>
@@ -171,7 +162,7 @@ export default function AppLayout() {
     <Box sx={{ display: 'flex', minHeight: '100dvh' }}>
       <AppBar position="fixed" color="inherit" sx={{ borderBottom: (t) => `1px solid ${t.palette.divider}`, boxShadow: 'none', zIndex: (t) => t.zIndex.drawer + 1, display: { md: 'none' } }}>
         <Toolbar>
-          <IconButton edge="start" onClick={() => setOpen(true)}><MenuIcon /></IconButton>
+          <IconButton edge="start" aria-label="Open menu" onClick={() => setOpen(true)}><MenuIcon /></IconButton>
           <Typography variant="h6" noWrap sx={{ ml: 1 }}>{branding?.name || 'School Manager'}</Typography>
         </Toolbar>
       </AppBar>
